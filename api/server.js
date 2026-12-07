@@ -1,3 +1,4 @@
+import './sentry/instrument.js'
 import app from './app.js'
 import { config } from './utils/config.js'
 

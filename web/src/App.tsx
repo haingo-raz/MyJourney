@@ -1,14 +1,17 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { useRoutes } from 'react-router-dom';
+import * as Sentry from '@sentry/react';
 import routes from './routes/routes';
 import './App.scss';
+
+const useSentryRoutes = Sentry.wrapUseRoutesV6(useRoutes);
 
 function App() {
   const isLoggedIn = useSelector(
     (state: { user: { isLoggedIn: boolean } }) => state.user.isLoggedIn,
   );
-  const routing = useRoutes(routes(isLoggedIn));
+  const routing = useSentryRoutes(routes(isLoggedIn));
 
   return <div className="App">{routing}</div>;
 }
